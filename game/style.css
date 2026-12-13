@@ -1,0 +1,218 @@
+/* style.css — one dark surface, one accent, nothing that competes with the board.
+   The board is the loud element; the rail is quiet on purpose so the eye goes left. */
+
+:root {
+  --bg: #0b1020;
+  --panel: #16203a;
+  --wall: #33456b;
+  --wall-lit: #4a5f92;
+  --floor: #131f39;
+  --floor-seen: #1d2f52;
+  --accent: #f2b544;
+  --accent-dim: #7a5a20;
+  --panel-edge: #24314f;
+  --trail: #6fd6c4;
+  --fog: #0d1426;
+  --text: #e8eef8;
+  --muted: #8a97ad;
+  --danger: #e0563f;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(120% 90% at 50% 0%, #101a30 0%, var(--bg) 60%);
+  color: var(--text);
+  font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.board {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 12px;
+}
+
+.stage {
+  position: relative;
+  width: 760px;
+  height: 760px;
+  flex: 0 0 auto;
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px solid #1b2742;
+  box-shadow: 0 30px 80px rgba(3, 8, 18, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+}
+
+#maze { display: block; width: 760px; height: 760px; }
+
+/* the penalty line lives in the rail, never over the board: it is a footnote, not an alarm */
+.plate {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(11, 16, 32, 0.82);
+  border: 1px solid #24314f;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.panel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 420px;
+  padding: 28px 30px 24px;
+  border-radius: 18px;
+  background: rgba(13, 20, 38, 0.96);
+  border: 1px solid #2a3a5c;
+  box-shadow: 0 24px 60px rgba(3, 8, 18, 0.7);
+  text-align: center;
+}
+
+.panel-kicker {
+  margin: 0 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.panel-title {
+  margin: 0 0 18px;
+  font-size: 40px;
+  line-height: 1.05;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.panel-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 0 0 16px;
+}
+
+.panel-stats dt {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+.panel-stats dd {
+  margin: 4px 0 0;
+  font-family: ui-monospace, "SF Mono", "Roboto Mono", Menlo, monospace;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.panel-hint { margin: 0; font-size: 12px; color: var(--muted); }
+
+.rail {
+  width: 340px;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: 1fr 0.8fr 1fr;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px solid #1b2742;
+}
+
+.hud-cell { display: flex; flex-direction: column; gap: 3px; }
+
+.hud .label {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hud strong {
+  font-family: ui-monospace, "SF Mono", "Roboto Mono", Menlo, monospace;
+  font-size: 28px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.hud .budget { font-size: 11px; color: var(--muted); }
+
+.map-wrap {
+  padding: 14px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px solid #1b2742;
+}
+
+#map {
+  display: block;
+  width: 300px;
+  height: 300px;
+  border-radius: 10px;
+  background: var(--fog);
+}
+
+.map-cap {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 2px 0;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.legend {
+  margin: 0;
+  padding: 14px 16px;
+  list-style: none;
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px solid #1b2742;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.legend li { display: flex; align-items: center; gap: 9px; }
+
+.sw { width: 10px; height: 10px; border-radius: 3px; flex: 0 0 auto; }
+.sw-exit { background: var(--accent); box-shadow: 0 0 10px rgba(242, 181, 68, 0.7); }
+.sw-relic { background: #9be7dc; }
+.sw-trap { background: var(--danger); }
+.sw-trail { background: var(--trail); opacity: 0.7; }
+
+.keys, .note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.note { opacity: 0.8; }
+
+.qa { display: none; }
+
+@media (max-width: 1150px) {
+  .board { flex-direction: column; align-items: center; }
+  .stage { transform-origin: top center; }
+}

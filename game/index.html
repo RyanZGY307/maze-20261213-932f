@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LANTERN — a fog-of-war maze run</title>
+<meta name="description" content="Carry a lantern through a maze. The board is lit; your map is not.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="board">
+  <section class="stage" id="stage">
+    <canvas id="maze" width="960" height="960" aria-label="Maze board, exit marked at the far corner"></canvas>
+    <div class="panel" id="win-panel" hidden>
+      <p class="panel-kicker" id="win-kicker">RUN COMPLETE</p>
+      <h2 class="panel-title" id="win-title">CLEAR</h2>
+      <dl class="panel-stats">
+        <div><dt>TIME</dt><dd id="win-time">00:00</dd></div>
+        <div><dt>MOVES</dt><dd id="win-moves">0</dd></div>
+        <div><dt>COVER</dt><dd id="win-cover">0%</dd></div>
+        <div><dt>BEST</dt><dd id="win-best">—</dd></div>
+      </dl>
+      <p class="panel-hint" id="win-hint">R runs the same seed again · N deals a new one</p>
+    </div>
+  </section>
+
+  <aside class="rail">
+    <div class="hud">
+      <div class="hud-cell">
+        <span class="label">TIME</span>
+        <strong id="time">00:00</strong>
+        <span class="budget" id="budget">of 02:30</span>
+      </div>
+      <div class="hud-cell">
+        <span class="label">MOVES</span>
+        <strong id="moves">0</strong>
+      </div>
+      <div class="hud-cell">
+        <span class="label">BOARD</span>
+        <strong id="board-size">S</strong>
+        <span class="budget" id="seed-label">seed 1</span>
+      </div>
+    </div>
+
+    <div class="plate" id="status-plate" hidden></div>
+
+    <div class="map-wrap">
+      <canvas id="map" width="300" height="300" aria-label="Map that fills in as you walk"></canvas>
+      <p class="map-cap"><span>MAP</span><span id="cover">0%</span></p>
+    </div>
+
+    <ul class="legend">
+      <li><i class="sw sw-exit"></i>the way out: the far corner arch, lit and ringed</li>
+      <li><i class="sw sw-relic"></i>relic — lights a 7-cell radius</li>
+      <li><i class="sw sw-trap"></i>spike — 4s and a shove back</li>
+      <li><i class="sw sw-trail"></i>where you have already been</li>
+    </ul>
+
+    <p class="keys">WASD or arrows to walk · click a floor tile to walk there · R restart · N new seed · C compass (costs 5s). The board hides nothing; the map hides everything until your lantern has been there.</p>
+
+    <div class="qa" hidden>
+      <button id="start-pill" type="button">start</button>
+      <button id="play-pill" type="button">play</button>
+      <button id="end-pill" type="button">end</button>
+    </div>
+  </aside>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
