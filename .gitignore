@@ -1,0 +1,4 @@
+# local build output of main.ts
+dossier-out/
+out/
+node_modules/
